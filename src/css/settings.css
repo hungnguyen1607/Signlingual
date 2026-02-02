@@ -1,0 +1,150 @@
+
+
+.settings-container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.settings-container h1 {
+    margin-bottom: 2rem;
+}
+
+
+.settings-section {
+    margin-bottom: 2rem;
+}
+
+.settings-section h2 {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.settings-group {
+    background-color: var(--surface-color);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+}
+
+.setting-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.setting-label {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.setting-value {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.setting-description {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+
+.setting-select {
+    min-width: 180px;
+    padding: 0.5rem 1rem;
+    background-color: var(--surface-hover);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.setting-select:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+}
+
+.setting-input {
+    padding: 0.5rem 1rem;
+    background-color: var(--surface-hover);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    color: var(--text-primary);
+}
+
+.setting-range {
+    width: 150px;
+    height: 8px;
+    border-radius: 4px;
+    background-color: var(--border-color);
+    appearance: none;
+    cursor: pointer;
+}
+
+.setting-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.setting-range::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+}
+
+
+.danger-zone h2 {
+    color: var(--error-color);
+}
+
+.danger-zone .settings-group {
+    border-color: var(--error-color);
+}
+
+
+.settings-actions {
+    display: flex;
+    justify-content: center;
+    padding-top: 1rem;
+}
+
+#logout-btn {
+    min-width: 200px;
+}
+
+
+@media (max-width: 768px) {
+    .settings-container {
+        padding: 1rem;
+    }
+
+    .setting-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .setting-select,
+    .setting-input,
+    .setting-range {
+        width: 100%;
+    }
+}

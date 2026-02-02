@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson - SignLingo</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/lesson.css">
+    <!-- MediaPipe Hands -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header class="lesson-header">
+        <a href="dashboard.html" class="close-btn">✕</a>
+        <div class="progress-bar">
+            <div class="progress-fill" id="lesson-progress" style="width: 0%"></div>
+        </div>
+        <div class="hearts">
+            <span class="heart">❤️</span>
+            <span class="heart">❤️</span>
+            <span class="heart">❤️</span>
+        </div>
+    </header>
+
+    <main class="lesson-container">
+        <section class="lesson-content" id="lesson-content">
+            <!-- Lesson content will be dynamically loaded -->
+            <div class="lesson-instruction">
+                <h1 class="lesson-title" id="lesson-title"></h1>
+                <h2>Sign </h2>
+                <p>Watch the demonstration, then try it yourself!</p>
+            </div>
+
+            <div class="demo-section">
+                <div class="demo-video">
+                    <img id="demo-image" src="" alt="Hand sign demonstration">
+                    <div class="video-placeholder" id="demo-placeholder">
+                        <span>Demo Video</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="practice-section">
+                <div class="camera-container">
+                    <video id="camera-feed" autoplay playsinline></video>
+                    <canvas id="hand-overlay"></canvas>
+                    <div class="camera-status" id="camera-status">
+                        <span>Camera loading...</span>
+                    </div>
+                </div>
+
+                <div class="feedback-panel" id="feedback-panel">
+                    <div class="feedback-icon">🎯</div>
+                    <p class="feedback-text">Position your hand in the frame</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="lesson-actions">
+            <button class="btn btn-secondary" id="skip-btn">Skip</button>
+        </div>
+    </main>
+
+    <div class="result-modal" id="result-modal" hidden>
+        <div class="modal-content">
+            <div class="result-icon" id="result-icon">✓</div>
+            <h2 id="result-title">Correct!</h2>
+            <p id="result-message">Great job! You signed it perfectly.</p>
+            <button class="btn btn-primary" id="continue-btn">Continue</button>
+        </div>
+    </div>
+
+    <script type="module" src="/js/common.js"></script>
+    <script type="module" src="/js/lesson.js"></script>
+</body>
+</html>

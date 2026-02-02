@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(for f in src/css/*.css)",
+      "Bash(do sed -i 's/\\\\/\\\\*[^*]*\\\\*\\\\///g; /^[[:space:]]*\\\\/\\\\*/,/\\\\*\\\\//d' \"$f\")",
+      "Bash(done)",
+      "Bash(for f in src/js/*.js)",
+      "Bash(do sed -i '/^[[:space:]]*\\\\/\\\\//d; s/[[:space:]]*\\\\/\\\\/.*$//g; /^[[:space:]]*\\\\/\\\\*/,/\\\\*\\\\//d; s/\\\\/\\\\*[^*]*\\\\*\\\\///g' \"$f\")",
+      "Bash(for f in src/pages/*.html)",
+      "Bash(do sed -i '/<!--/,/-->/d; s/<!--[^>]*-->//g' \"$f\")",
+      "Bash(grep:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}

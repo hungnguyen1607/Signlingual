@@ -1,0 +1,17 @@
+{
+  "name": "signlingo",
+  "version": "1.0.0",
+  "description": "Sign language learning app with motion detection",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^7.3.1"
+  },
+  "dependencies": {
+    "firebase": "^12.8.0",
+    "sharp": "^0.34.5"
+  }
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Your Knowledge - SignLingo</title>
+    <link rel="stylesheet" href="../css/common.css">
+    <link rel="stylesheet" href="../css/test.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="logo">SignLingo</a>
+            <div class="nav-center">
+                <a href="dashboard.html" class="nav-link">Home</a>
+                <a href="lesson.html" class="nav-link">Learn</a>
+                <a href="test.html" class="nav-link active">Test</a>
+            </div>
+            <div class="nav-right">
+                <div class="score-badge">
+                    <span class="score-icon">*</span>
+                    <span class="score-count" id="score">0</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="test-container">
+        <section class="test-header">
+            <h1>Test Your Knowledge</h1>
+            <p>Identify the sign language letters shown below</p>
+        </section>
+
+        <section class="quiz-section" id="quiz-section">
+            <div class="question-counter">
+                <span>Question <span id="current-question">1</span> of <span id="total-questions">10</span></span>
+            </div>
+
+            <div class="quiz-card">
+                <div class="sign-display">
+                    <div class="sign-image" id="sign-image">
+                        <span class="sign-letter">A</span>
+                    </div>
+                </div>
+
+                <p class="quiz-prompt">What letter is this?</p>
+
+                <div class="answer-options" id="answer-options">
+                    <button class="answer-btn" data-answer="A">A</button>
+                    <button class="answer-btn" data-answer="B">B</button>
+                    <button class="answer-btn" data-answer="C">C</button>
+                    <button class="answer-btn" data-answer="D">D</button>
+                </div>
+            </div>
+
+            <div class="quiz-actions">
+                <button class="btn btn-secondary" id="skip-btn">Skip</button>
+                <button class="btn btn-primary" id="next-btn" disabled>Next</button>
+            </div>
+        </section>
+
+        <section class="results-section" id="results-section" hidden>
+            <div class="results-card">
+                <div class="results-icon">🏆</div>
+                <h2>Quiz Complete!</h2>
+                <div class="results-score">
+                    <span class="big-score" id="final-score">8</span>
+                    <span class="score-label">out of 10</span>
+                </div>
+                <p class="results-message" id="results-message">Great job! Keep practicing to improve!</p>
+                <div class="results-actions">
+                    <a href="test.html" class="btn btn-primary">Try Again</a>
+                    <a href="dashboard.html" class="btn btn-secondary">Back to Home</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/common.js"></script>
+    <script src="../js/test.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - SignLingo</title>
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+
+<body>
+  <header class="header">
+    <nav class="nav">
+      <a href="dashboard.html" class="logo"><img src="/assets/images/logo.png" alt="SignLingo Logo">SignLingo</a>
+      <div class="nav-center">
+        <a href="dashboard.html" class="nav-link active">Learn</a>
+        <a href="progress.html" class="nav-link">Progress</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+      </div>
+      <div class="nav-right">
+        <a href="settings.html" class="settings-icon">⚙️</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <section class="welcome-section">
+      <h1>Welcome back, Champ!</h1>
+      <p>Stop procrastinating and start learning!</p>
+    </section>
+
+    <section class="daily-goal">
+      <h2>Daily Goal</h2>
+      <div class="progress-ring">
+        <div class="progress-circle" id="daily-progress">
+          <span class="progress-text">0/5</span>
+        </div>
+      </div>
+      <p>Complete 5 more lessons to reach your goal!</p>
+    </section>
+
+    <!-- ✅ LEARN LETTERS FOLDER (CLICK TO TOGGLE) -->
+    <section class="learn-folder-section">
+      <button class="learn-folder-card" id="learnLettersToggle" type="button" aria-expanded="true">
+        <div class="folder-tab"></div>
+
+        <div class="folder-body">
+          <div class="folder-left">
+            <div class="folder-icon">📁</div>
+            <div class="folder-text">
+              <h2 class="folder-title">Learn Letters</h2>
+              <p class="folder-subtitle">Open your learning path</p>
+            </div>
+          </div>
+
+          <div class="folder-right">
+            <span class="folder-chip">A–Z</span>
+            <span class="folder-arrow" id="learnLettersArrow">⌄</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- ✅ CONTENT INSIDE THE FOLDER -->
+      <div class="folder-content" id="learnLettersContent">
+        <section class="path-section" id="learning-path-section">
+          <h2>Your Learning Path</h2>
+
+          <div class="learning-path" id="learning-path">
+            <!-- Lesson 1 - Alphabet A-M -->
+            <div class="path-node current" data-lesson="1">
+              <div class="node-connector"></div>
+              <div class="node-circle">
+                <span class="node-icon">★</span>
+              </div>
+              <div class="node-info">
+                <span class="node-title">Alphabet A-C</span>
+                <a href="lesson.html?id=1" class="start-btn">START</a>
+              </div>
+            </div>
+
+            <!-- Reward Chest -->
+            <div class="path-node chest locked" data-reward="1">
+              <div class="node-connector"></div>
+              <div class="node-circle">
+                <span class="node-icon">🎁</span>
+              </div>
+              <div class="node-info">
+                <span class="node-title">Reward Chest</span>
+              </div>
+            </div>
+
+            <!-- Lesson 2 - CONUHACK -->
+            <div class="path-node locked" data-lesson="2">
+              <div class="node-connector"></div>
+              <div class="node-circle">
+                <span class="node-icon">🔒</span>
+              </div>
+              <div class="node-info">
+                <span class="node-title">CONUHACK</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- ✅ Toggle script (keep this BEFORE module scripts is fine) -->
+  <script>
+    const toggleBtn = document.getElementById("learnLettersToggle");
+    const content = document.getElementById("learnLettersContent");
+    const arrow = document.getElementById("learnLettersArrow");
+
+    toggleBtn.addEventListener("click", () => {
+      const isCollapsed = content.classList.toggle("collapsed");
+      toggleBtn.setAttribute("aria-expanded", String(!isCollapsed));
+      arrow.textContent = isCollapsed ? "›" : "⌄";
+    });
+  </script>
+
+  <script type="module" src="/js/common.js"></script>
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - SignLingo</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/settings.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="dashboard.html" class="logo">SignLingo</a>
+            <div class="nav-center">
+                <a href="dashboard.html" class="nav-link">Learn</a>
+                <a href="progress.html" class="nav-link">Progress</a>
+                <a href="profile.html" class="nav-link">Profile</a>
+            </div>
+            <div class="nav-right">
+                <a href="settings.html" class="settings-icon active">⚙️</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="settings-container">
+        <h1>Settings</h1>
+
+        <section class="settings-section">
+            <h2>Account</h2>
+            <div class="settings-group">
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <span class="setting-label">Email</span>
+                        <span class="setting-value" id="user-email">Loading...</span>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <span class="setting-label">Password</span>
+                        <span class="setting-value">••••••••</span>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <span class="setting-label">Username</span>
+                        <span class="setting-value" id="user-username">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <h2>Learning Preferences</h2>
+            <div class="settings-group">
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <span class="setting-label">Daily Goal</span>
+                        <span class="setting-description">How many lessons per day</span>
+                    </div>
+                    <select id="daily-goal" class="setting-select">
+                        <option value="3" selected>Casual (1 lesson)</option>
+                        <option value="5">Regular (2 lessons)</option>
+                        <option value="10">Serious (3 lessons)</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <span class="setting-label">Reminder Time</span>
+                        <span class="setting-description">Daily practice reminder</span>
+                    </div>
+                    <input type="time" id="reminder-time" class="setting-input" value="09:00">
+                </div>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <h2>Notifications</h2>
+            <div class="settings-group">
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <span class="setting-label">Push Notifications</span>
+                        <span class="setting-description">Receive reminders and updates</span>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="push-notifications" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <span class="setting-label">Email Notifications</span>
+                        <span class="setting-description">Weekly progress reports</span>
+                    </div>
+                    <label class="toggle">
+                        <input type="checkbox" id="email-notifications">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <section class="settings-section danger-zone">
+            <h2>Danger Zone</h2>
+            <div class="settings-group">
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <span class="setting-label">Delete Account</span>
+                        <span class="setting-description">Permanently delete your account and data</span>
+                    </div>
+                    <button class="btn btn-danger" id="delete-account">Delete</button>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="settings-actions">
+            <button class="btn btn-secondary" id="logout-btn">Log Out</button>
+        </div>
+    </main>
+
+    <script type="module" src="/js/common.js"></script>
+    <script type="module" src="/js/settings.js"></script>
+</body>
+</html>
