@@ -61,6 +61,73 @@
     font-weight: 600;
 }
 
+/* OAuth Styles */
+.auth-divider {
+    display: flex;
+    align-items: center;
+    margin: 1.5rem 0;
+    gap: 1rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: var(--border-color);
+}
+
+.auth-divider span {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+.oauth-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.btn-oauth {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.btn-oauth:hover {
+    background-color: var(--background-color);
+    border-color: var(--text-secondary);
+}
+
+.btn-oauth svg {
+    flex-shrink: 0;
+}
+
+.btn-google:hover {
+    border-color: #4285F4;
+}
+
+.btn-github {
+    background-color: #24292e;
+    border-color: #24292e;
+    color: white;
+}
+
+.btn-github:hover {
+    background-color: #1a1e22;
+}
+
 
 @media (max-width: 480px) {
     .auth-card {

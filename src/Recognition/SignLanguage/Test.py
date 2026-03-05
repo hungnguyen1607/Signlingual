@@ -36,7 +36,7 @@ while True:
 
     frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
     image = mp.Image(image_format=mp.ImageFormat.SRGB, data=frame_rgb)
-    # Detecting landmarks on the hand picture
+    # detecting landmarks on the hand picture
     detection_result = detector.detect(image)
     if detection_result.hand_landmarks:
         for hand_landmarks in detection_result.hand_landmarks:

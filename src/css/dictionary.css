@@ -1,0 +1,141 @@
+.dictionary-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.dictionary-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.dictionary-header h1 {
+  margin-bottom: 0.5rem;
+}
+
+.dictionary-header p {
+  color: var(--text-secondary);
+}
+
+/* Alphabet Section */
+.alphabet-section {
+  display: flex;
+  justify-content: center;
+}
+
+.alphabet-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 1rem;
+  max-width: 600px;
+}
+
+.letter-btn {
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background-color: var(--surface-color);
+  color: var(--text-color);
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.letter-btn:hover {
+  border-color: var(--primary-color);
+  background-color: var(--primary-color);
+  color: white;
+  transform: scale(1.15);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.letter-btn.unavailable {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.letter-btn.unavailable:hover {
+  transform: none;
+  background-color: var(--surface-color);
+  border-color: var(--border-color);
+  color: var(--text-color);
+  box-shadow: none;
+}
+
+/* Sign Preview (Hover Popup) */
+.sign-preview {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.sign-preview.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.preview-content {
+  background-color: var(--surface-color);
+  border: 3px solid var(--primary-color);
+  border-radius: var(--border-radius);
+  padding: 1.25rem;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  min-width: 220px;
+}
+
+.preview-content img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  border-radius: 8px;
+  background-color: var(--background-color);
+}
+
+.preview-info {
+  margin-top: 1rem;
+}
+
+.preview-letter {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.preview-hint {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+  line-height: 1.4;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .dictionary-container {
+    padding: 1rem;
+  }
+
+  .alphabet-grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.75rem;
+  }
+
+  .letter-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 1.125rem;
+  }
+
+  .preview-content img {
+    width: 140px;
+    height: 140px;
+  }
+}

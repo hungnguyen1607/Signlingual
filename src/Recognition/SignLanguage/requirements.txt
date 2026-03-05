@@ -1,0 +1,4 @@
+# python dependencies for Sign Language Recognition Server
+websockets>=12.0
+numpy>=1.24.0
+scikit-learn>=1.3.0

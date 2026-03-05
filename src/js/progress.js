@@ -109,7 +109,7 @@ function loadWeeklyChart() {
 
 
 function loadTotalProgress() {
-    const totalLessons = lessons.length || 2;
+    const totalLessons = lessons.length || 4;
 
     let completedCount = 0;
 
@@ -148,16 +148,18 @@ function renderLessonsProgress() {
     container.innerHTML = '';
 
     const staticLessons = [
-        { id: '1', title: 'Alphabet A-C' },
-        { id: '2', title: 'CONUHACK' }
+        { id: '1', title: 'Alphabet A-M' },
+        { id: '2', title: 'Alphabet N-Z' },
+        { id: '3', title: 'Conuhack' },
+        { id: '4', title: 'Number 1-9' }
     ];
 
-    const lessonsToShow = lessons.length > 0 ? lessons.slice(0, 2) : staticLessons;
+    const lessonsToShow = lessons.length > 0 ? lessons.slice(0, 4) : staticLessons;
 
     let prevUnlocked = true;
 
     lessonsToShow.forEach((lesson, index) => {
-        const lessonId = lesson.id || String(index + 1);
+        const lessonId = String(lesson.id || (index + 1));
 
         const firebaseProgress = userProgress[lessonId];
         const localProg = localProgress[lessonId];
@@ -186,7 +188,7 @@ function renderLessonsProgress() {
 
         const item = document.createElement('div');
         item.className = `lesson-progress-item ${itemClass}`;
-        item.dataset.lesson = index + 1;
+        item.dataset.lesson = lessonId;
 
         item.innerHTML = `
             <div class="lesson-icon ${iconClass}">${icon}</div>

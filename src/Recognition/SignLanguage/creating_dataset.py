@@ -49,7 +49,7 @@ for dir_ in os.listdir(DATA_DIR):
         # window_name= "image"
         # cv2.imshow(window_name, cv2.cvtColor(annotated_image, cv2.COLOR_RGB2BGR))
 
-# Saving data and labels into a dictionary
+# saving data and labels into a dictionary
 f = open("data.pickle", "wb")
 pickle.dump({"data": data, "labels": labels}, file=f)
 f.close()

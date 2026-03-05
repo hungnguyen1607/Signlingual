@@ -1,6 +1,4 @@
-/**
- * Lesson Page JavaScript - Motion Detection & Lesson Flow
- */
+// lesson page js - motion detection & lesson flow
 
 import { Auth, DB, UI } from './common.js';
 
@@ -11,7 +9,8 @@ let lessonData = null;
 let scores = [];
 let currentUser = null;
 
-// WebSocket and MediaPipe
+
+
 let ws = null;
 let lastPrediction = null;
 let hands = null;
@@ -21,7 +20,7 @@ let isAdvancing = false;
 const WS_URL = 'ws://localhost:8765';
 
 document.addEventListener('DOMContentLoaded', async () => {
-    // Wait for Firebase auth to initialize
+    // wait for auth to initialize
     const user = await Auth.waitForAuth();
 
     if (!user) {
@@ -31,14 +30,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     currentUser = user;
 
-    // Get lesson ID from URL
+    // get lesson id from url
     const urlParams = new URLSearchParams(window.location.search);
     const lessonId = urlParams.get('id') || 'common-greetings';
 
     await loadLesson(lessonId);
 });
 
-// Fallback lesson data when Firestore is empty
+// fallback lesson data when db is empty
+// demo images: /assets/images/<letter>.png (e.g. n.png, c.png) - same layout for all lessons
 const LOCAL_LESSONS = {
     '1': {
         id: '1',
@@ -61,7 +61,26 @@ const LOCAL_LESSONS = {
     },
     '2': {
         id: '2',
-        title: 'Spell CONUHACK',
+        title: 'Alphabet N-Z',
+        signs: [
+            { id: 'n', keyword: 'N', hint: 'Two fingers over thumb' },
+            { id: 'o', keyword: 'O', hint: 'Fingers and thumb form O' },
+            { id: 'p', keyword: 'P', hint: 'Index and thumb down, others tucked' },
+            { id: 'q', keyword: 'Q', hint: 'Thumb and index out, like a gun' },
+            { id: 'r', keyword: 'R', hint: 'Index and middle cross, thumb through' },
+            { id: 's', keyword: 'S', hint: 'Fist with thumb in front' },
+            { id: 't', keyword: 'T', hint: 'Thumb between index and middle' },
+            { id: 'u', keyword: 'U', hint: 'Index and middle up together' },
+            { id: 'v', keyword: 'V', hint: 'Index and middle up in V shape' },
+            { id: 'w', keyword: 'W', hint: 'Three fingers up, thumb and pinky touch' },
+            { id: 'x', keyword: 'X', hint: 'Index bent or crossed' },
+            { id: 'y', keyword: 'Y', hint: 'Thumb and pinky out' },
+            { id: 'z', keyword: 'Z', hint: 'Index draws a Z in the air' }
+        ]
+    },
+    '3': {
+        id: '3',
+        title: 'Conuhack',
         signs: [
             { id: 'c1', keyword: 'C', hint: 'Curved hand like holding a ball' },
             { id: 'o', keyword: 'O', hint: 'Fingers and thumb form O' },
@@ -79,7 +98,7 @@ async function loadLesson(lessonId) {
     try {
         lessonData = await DB.getLessonWithSigns(lessonId);
 
-        // Fallback to local data if not found in Firestore
+        // fallback to local data if not found
         if (!lessonData || !lessonData.signs || lessonData.signs.length === 0) {
             lessonData = LOCAL_LESSONS[lessonId];
         }
@@ -95,7 +114,7 @@ async function loadLesson(lessonId) {
         initButtons();
     } catch (error) {
         console.error('Error loading lesson:', error);
-        // Try fallback on error too
+        // try fallback on error too
         lessonData = LOCAL_LESSONS[lessonId];
         if (lessonData && lessonData.signs && lessonData.signs.length > 0) {
             initCamera();
@@ -115,7 +134,7 @@ async function initCamera() {
 
     cameraStatus.innerHTML = '<span>Loading hand detection...</span>';
 
-    // Initialize MediaPipe Hands
+    // initialize mediapipe hands
     hands = new window.Hands({
         locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/hands/${file}`
     });
@@ -129,19 +148,19 @@ async function initCamera() {
 
     hands.onResults((results) => onHandResults(results, canvasElement, canvasCtx));
 
-    // Initialize camera
+    // initialize camera
     try {
         stream = await navigator.mediaDevices.getUserMedia({
             video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' }
         });
         video.srcObject = stream;
 
-        // Wait for video to be ready
+        // wait for video to be ready
         video.onloadedmetadata = () => {
             canvasElement.width = video.videoWidth;
             canvasElement.height = video.videoHeight;
 
-            // Start MediaPipe camera
+            // start mediapipe camera
             camera = new window.Camera(video, {
                 onFrame: async () => {
                     await hands.send({ image: video });
@@ -154,7 +173,7 @@ async function initCamera() {
             cameraStatus.innerHTML = '<span>Connecting to recognition server...</span>';
             document.querySelector('.camera-container').classList.add('detecting');
 
-            // Initialize WebSocket
+            // initialize websocket
             initWebSocket(cameraStatus);
         };
     } catch (error) {
@@ -182,7 +201,7 @@ function initWebSocket(cameraStatus) {
 
     ws.onclose = () => {
         console.log('WebSocket disconnected');
-        // Try to reconnect after 5 seconds
+        // try to reconnect after 5 seconds
         setTimeout(() => {
             if (stream) initWebSocket(cameraStatus);
         }, 5000);
@@ -190,17 +209,17 @@ function initWebSocket(cameraStatus) {
 }
 
 function onHandResults(results, canvasElement, canvasCtx) {
-    // Clear canvas
+    // clear canvas
     canvasCtx.clearRect(0, 0, canvasElement.width, canvasElement.height);
 
     if (results.multiHandLandmarks && results.multiHandLandmarks.length > 0) {
-        // Draw hand landmarks (CSS handles mirroring via transform: scaleX(-1))
+        // draw hand landmarks (css handles mirroring via transform: scaleX(-1))
         for (const landmarks of results.multiHandLandmarks) {
             window.drawConnectors(canvasCtx, landmarks, window.HAND_CONNECTIONS, { color: '#00FF00', lineWidth: 2 });
             window.drawLandmarks(canvasCtx, landmarks, { color: '#FF0000', lineWidth: 1, radius: 3 });
         }
 
-        // Extract landmarks and send to Python for classification
+        // extract landmarks and send to python for classification
         if (ws && ws.readyState === WebSocket.OPEN) {
             const landmarks = results.multiHandLandmarks[0];
             const landmarkData = [];
@@ -215,14 +234,14 @@ function onHandResults(results, canvasElement, canvasCtx) {
                 data: landmarkData
             }));
         } else {
-            // Server not connected - show waiting message
+            // server not connected - show waiting message
             const feedbackPanel = document.getElementById('feedback-panel');
             feedbackPanel.className = 'feedback-panel';
             feedbackPanel.querySelector('.feedback-icon').textContent = '👋';
             feedbackPanel.querySelector('.feedback-text').textContent = 'Hand detected - waiting for recognition server...';
         }
     } else {
-        // No hand detected
+        // no hand detected
         handlePrediction({ letter: null });
     }
 }
@@ -247,11 +266,11 @@ function handlePrediction(data) {
         return;
     }
 
-    // Don't process if we're already advancing to next step
+    // don't process if we're already advancing to next step
     if (isAdvancing) return;
 
     if (data.letter === null) {
-        // No hand detected - cancel any pending auto-advance
+        // no hand detected - cancel any pending auto-advance
         if (autoAdvanceTimeout) {
             clearTimeout(autoAdvanceTimeout);
             autoAdvanceTimeout = null;
@@ -265,25 +284,25 @@ function handlePrediction(data) {
 
     lastPrediction = data.letter;
 
-    // Check if prediction matches the expected sign
+    // check if prediction matches the expected sign
     const expectedLetter = sign?.keyword?.toUpperCase();
     const predictedLetter = data.letter?.toUpperCase();
 
     if (predictedLetter === expectedLetter) {
-        // Correct sign detected
+        // correct sign detected
         feedbackPanel.className = 'feedback-panel success';
         feedbackPanel.querySelector('.feedback-icon').textContent = '✓';
         feedbackPanel.querySelector('.feedback-text').textContent = `Detected: ${data.letter} - Correct!`;
         document.querySelector('.camera-container').classList.replace('detecting', 'correct');
 
-        // Auto-advance after a short delay (if not already scheduled)
+        // auto-advance after a short delay (if not already scheduled)
         if (!autoAdvanceTimeout) {
             autoAdvanceTimeout = setTimeout(() => {
                 autoAdvanceToNext();
             }, 1000);
         }
     } else {
-        // Different sign detected - cancel any pending auto-advance
+        // different sign detected - cancel any pending auto-advance
         if (autoAdvanceTimeout) {
             clearTimeout(autoAdvanceTimeout);
             autoAdvanceTimeout = null;
@@ -303,11 +322,11 @@ async function autoAdvanceToNext() {
     const sign = lessonData.signs[currentStep];
     scores.push(100);
 
-    // Track last active date for streak
+    // track last active date for streak
     const today = new Date().toISOString().split('T')[0];
     localStorage.setItem('lastActiveDate', today);
 
-    // Record attempt in Firebase
+    // record attempt
     try {
         await DB.recordAttempt(currentUser.uid, lessonData.id, sign.id, 100);
     } catch (e) {
@@ -342,7 +361,7 @@ function loadStep(stepIndex) {
         return;
     }
 
-    // Clear any pending timeout
+    // clear any pending timeout
     if (autoAdvanceTimeout) {
         clearTimeout(autoAdvanceTimeout);
         autoAdvanceTimeout = null;
@@ -352,13 +371,12 @@ function loadStep(stepIndex) {
     document.querySelector('.lesson-instruction h2').textContent = `Sign "${sign.keyword}"`;
     document.querySelector('.lesson-instruction p').textContent = sign.hint || 'Watch the demo, then try it yourself!';
 
-    // Update demo image for the current letter
+    // update demo image: always use the letter from keyword (e.g. n → n.png, a → a.png)
     const demoImage = document.getElementById('demo-image');
     const demoPlaceholder = document.getElementById('demo-placeholder');
-    const letter = sign.keyword.toLowerCase();
-    const imagePath = `/assets/images/${letter}.png`;
+    const letter = (sign.keyword || String(sign.id || '')).toString().toLowerCase().replace(/^([a-z]).*/, '$1');
+    const imagePath = new URL(`../assets/images/${letter}.png`, window.location.href).href;
 
-    // Check if image exists for this letter
     const img = new Image();
     img.onload = () => {
         demoImage.src = imagePath;
@@ -427,7 +445,7 @@ function handleContinue() {
     document.getElementById('result-modal').hidden = true;
 
     if (hearts <= 0) {
-        // Reset lesson
+        // reset lesson
         hearts = 3;
         currentStep = 0;
         scores = [];
@@ -447,19 +465,19 @@ function handleContinue() {
 }
 
 async function completeLesson() {
-    // Stop camera and WebSocket
+    // stop camera and websocket
     stopCamera();
     if (ws) ws.close();
 
-    // Stop camera
+    // stop camera
     if (stream) stream.getTracks().forEach(track => track.stop());
 
-    // Calculate average score
+    // calculate average score
     const avgScore = scores.length > 0
         ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
         : 0;
 
-    // Complete lesson in Firebase
+    // complete lesson
     const result = await DB.completeLesson(
         currentUser.uid,
         lessonData.id,
@@ -473,14 +491,14 @@ async function completeLesson() {
         UI.showNotification('Lesson completed!', 'success');
     }
 
-    // Mark lesson as just completed for dashboard animation
+    // mark lesson as just completed for dashboard animation
     localStorage.setItem('justCompletedLesson', lessonData.id);
 
-    // Return to dashboard to show completion animation
+    // return to dashboard to show completion animation
     setTimeout(() => window.location.href = 'dashboard.html', 1500);
 }
 
-// Cleanup on page leave
+// cleanup on page leave
 window.addEventListener('beforeunload', () => {
     stopCamera();
     if (ws) ws.close();

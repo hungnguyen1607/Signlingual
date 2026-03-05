@@ -1,0 +1,109 @@
+version: '3.8'
+
+services:
+  # mySQL Database
+  db:
+    image: mysql:8.0
+    container_name: signlingo-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${DB_NAME:-signlingo}
+      MYSQL_USER: ${DB_USER:-signlingo_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-signlingo_pass}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./api/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./api/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - signlingo-network
+
+  # redis Cache (for sessions, caching, leaderboards)
+  redis:
+    image: redis:7-alpine
+    container_name: signlingo-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - signlingo-network
+
+  # next.js API Server
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: signlingo-api
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_USER=${DB_USER:-signlingo_user}
+      - DB_PASSWORD=${DB_PASSWORD:-signlingo_pass}
+      - DB_NAME=${DB_NAME:-signlingo}
+      - JWT_SECRET=${JWT_SECRET:-your-super-secret-jwt-key}
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - signlingo-network
+
+  # python ML Recognition Server
+  recognition:
+    build:
+      context: ./src/Recognition/SignLanguage
+      dockerfile: Dockerfile
+    container_name: signlingo-recognition
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    volumes:
+      - ./src/Recognition/SignLanguage/model.p:/app/model.p:ro
+    networks:
+      - signlingo-network
+
+  # vite Frontend (for production, serves static files)
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: signlingo-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://localhost:3001
+      - VITE_WS_URL=ws://localhost:8765
+    depends_on:
+      - api
+      - recognition
+    networks:
+      - signlingo-network
+
+volumes:
+  mysql_data:
+  redis_data:
+
+networks:
+  signlingo-network:
+    driver: bridge

@@ -1,0 +1,34 @@
+# dependencies
+node_modules
+.pnp
+.pnp.js
+
+# build outputs
+.next
+out
+
+# testing
+coverage
+
+# misc
+.DS_Store
+*.pem
+.env*
+
+# debug
+npm-debug.log*
+
+# iDE
+.idea
+.vscode
+
+# git
+.git
+.gitignore
+
+# docker
+Dockerfile
+.dockerignore
+
+# documentation
+README.md

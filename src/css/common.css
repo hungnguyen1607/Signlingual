@@ -1,24 +1,28 @@
 /* Common Styles - SignLingo */
 
-/* CSS Variables */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+/* CSS Variables - full layout mid green theme */
 :root {
-    --primary-color: #58cc02;
-    --primary-hover: #4caf00;
-    --secondary-color: #1cb0f6;
-    --background-color: #131f24;
-    --surface-color: #1a2c35;
-    --surface-hover: #233a45;
+    --primary-color: #5eb31d;
+    --primary-hover: #62ad28;
+    --secondary-color: #5eaa5e;
+    --background-color: #6b8e6b;
+    --surface-color: #5a7d5a;
+    --surface-hover: #4d6b4d;
     --text-primary: #ffffff;
-    --text-secondary: #afafaf;
-    --text-muted: #777777;
+    --text-secondary: rgba(255, 255, 255, 0.9);
+    --text-muted: rgba(255, 255, 255, 0.7);
     --error-color: #ff4b4b;
     --warning-color: #ffc800;
-    --success-color: #58cc02;
-    --border-color: #37464f;
+    --success-color: #66de0a;
+    --border-color: rgba(108, 59, 59, 0.15);
     --border-radius: 12px;
     --border-radius-sm: 8px;
-    --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     --transition: all 0.2s ease;
+    --mid-green: #6b8e6b;
+    --mid-green-hover: #5a7d5a;
 }
 
 /* Reset */
@@ -37,7 +41,7 @@ html {
 }
 
 body {
-    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background-color: var(--background-color);
     color: var(--text-primary);
     line-height: 1.6;
@@ -45,13 +49,13 @@ body {
 }
 
 a {
-    color: var(--secondary-color);
+    color: var(--text-primary);
     text-decoration: none;
     transition: var(--transition);
 }
 
 a:hover {
-    color: var(--primary-color);
+    color: rgba(255, 255, 255, 0.9);
 }
 
 img {
@@ -61,6 +65,7 @@ img {
 
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
+    font-family: 'Libre Baskerville', Georgia, serif;
     font-weight: 700;
     line-height: 1.2;
     margin-bottom: 0.5em;
@@ -75,10 +80,10 @@ p {
     color: var(--text-secondary);
 }
 
-/* Header & Navigation */
+/* Header & Navigation - mid green with white text */
 .header {
-    background-color: var(--surface-color);
-    border-bottom: 2px solid var(--border-color);
+    background-color: var(--mid-green);
+    border-bottom: 2px solid rgba(0, 0, 0, 0.1);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -97,17 +102,19 @@ p {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    font-family: 'Libre Baskerville', Georgia, serif;
     font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--primary-color);
+    font-weight: 700;
+    color: #ffffff;
     text-decoration: none;
 }
 
+.logo:hover {
+    color: rgba(255, 255, 255, 0.9);
+}
+
 .logo img {
-    width: 40px;
-    height: 40px;
-    object-fit: contain;
-    border-radius: 8px;
+    display: none;
 }
 
 .nav-links {
@@ -122,7 +129,7 @@ p {
 }
 
 .nav-link {
-    color: var(--text-secondary);
+    color: #ffffff;
     font-weight: 600;
     padding: 0.5rem 1rem;
     border-radius: var(--border-radius-sm);
@@ -131,8 +138,8 @@ p {
 
 .nav-link:hover,
 .nav-link.active {
-    color: var(--text-primary);
-    background-color: var(--surface-hover);
+    color: #ffffff;
+    background-color: var(--mid-green-hover);
 }
 
 .nav-right {
@@ -145,7 +152,8 @@ p {
     display: flex;
     align-items: center;
     gap: 0.25rem;
-    background-color: var(--surface-hover);
+    background-color: rgba(0, 0, 0, 0.15);
+    color: #ffffff;
     padding: 0.5rem 0.75rem;
     border-radius: var(--border-radius-sm);
     font-weight: 700;
@@ -156,11 +164,13 @@ p {
     padding: 0.5rem;
     border-radius: var(--border-radius-sm);
     transition: var(--transition);
+    color: #ffffff;
 }
 
 .settings-icon:hover,
 .settings-icon.active {
-    background-color: var(--surface-hover);
+    background-color: var(--mid-green-hover);
+    color: #ffffff;
 }
 
 /* Buttons */

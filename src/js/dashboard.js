@@ -1,6 +1,4 @@
-/**
- * Dashboard Page JavaScript
- */
+// dashboard page js
 
 import { Auth, DB, UI } from './common.js';
 
@@ -9,11 +7,11 @@ let userStats = null;
 let lessons = [];
 let userProgress = {};
 
-// Track local progress for static lessons
+// track local progress for static lessons
 const localProgress = JSON.parse(localStorage.getItem('localProgress') || '{}');
 
 document.addEventListener('DOMContentLoaded', async () => {
-    // Wait for Firebase auth to initialize
+    // wait for auth to initialize
     const user = await Auth.waitForAuth();
 
     if (!user) {
@@ -23,13 +21,13 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     await loadDashboardData(user.uid);
 
-    // Check if we just completed a lesson
+    // check if we just completed a lesson
     checkForCompletionAnimation();
 });
 
 async function loadDashboardData(uid) {
     try {
-        // Load all data in parallel
+        // load all data in parallel
         const [profile, stats, lessonsData, progress, todayCount] = await Promise.all([
             DB.getUserProfile(uid),
             DB.getUserStats(uid),
@@ -70,7 +68,7 @@ function updateStreakBadge() {
 function updateDailyProgress(todayCount = 0) {
     const dailyGoal = userProfile?.dailyGoal || 1;
 
-    // Also count from localStorage (since Firestore may not be available)
+    // also count from localstorage
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     let localTodayCount = 0;
@@ -85,7 +83,7 @@ function updateDailyProgress(todayCount = 0) {
         }
     }
 
-    // Use the higher of Firebase count or local count
+    // use the higher of api count or local count
     const todayLessons = Math.min(Math.max(todayCount, localTodayCount), dailyGoal);
 
     const progressCircle = document.getElementById('daily-progress');
@@ -117,7 +115,7 @@ function renderLearningPath() {
     const container = document.getElementById('learning-path');
     if (!container) return;
 
-    // If no lessons from DB, use static HTML with local progress
+    // if no lessons from db, use static html with local progress
     if (!lessons || lessons.length === 0) {
         updateStaticLearningPath();
         addPathClickHandlers();
@@ -126,10 +124,10 @@ function renderLearningPath() {
 
     container.innerHTML = '';
 
-    // Path order: Lesson 1, Chest, Lesson 2
+    // path order: lesson 1, chest, lesson 2
     const pathOrder = [
-        { type: 'lesson', index: 0 },  // Alphabet A-C
-        { type: 'chest' },              // Reward Chest
+        { type: 'lesson', index: 0 },  // alphabet a-c
+        { type: 'chest' },              // reward chest
         { type: 'lesson', index: 1 }   // CONUHACK
     ];
 
@@ -204,7 +202,7 @@ function updateStaticLearningPath() {
     const chestClaimed = localProgress['chest1']?.claimed;
     const lesson2Completed = localProgress['2']?.completed;
 
-    // Update Lesson 1
+    // update lesson 1
     if (lesson1Node) {
         if (lesson1Completed) {
             lesson1Node.className = 'path-node completed';
@@ -218,7 +216,7 @@ function updateStaticLearningPath() {
         }
     }
 
-    // Update Chest
+    // update chest
     if (chestNode) {
         if (lesson1Completed && !chestClaimed) {
             chestNode.classList.remove('locked');
@@ -230,7 +228,7 @@ function updateStaticLearningPath() {
         }
     }
 
-    // Update Lesson 2
+    // update lesson 2
     if (lesson2Node) {
         if (lesson2Completed) {
             lesson2Node.className = 'path-node completed';
@@ -240,7 +238,7 @@ function updateStaticLearningPath() {
             lesson2Node.className = 'path-node current';
             lesson2Node.dataset.lessonId = '2';
             lesson2Node.querySelector('.node-icon').textContent = '★';
-            // Add start button if not present
+            // add start button if not present
             const nodeInfo = lesson2Node.querySelector('.node-info');
             if (nodeInfo && !nodeInfo.querySelector('.start-btn')) {
                 const startBtn = document.createElement('a');
@@ -257,30 +255,30 @@ function checkForCompletionAnimation() {
     const justCompleted = localStorage.getItem('justCompletedLesson');
     if (!justCompleted) return;
 
-    // Clear the flag
+    // clear the flag
     localStorage.removeItem('justCompletedLesson');
 
-    // Mark lesson as completed in local progress
+    // mark lesson as completed in local progress
     localProgress[justCompleted] = { completed: true, completedAt: new Date().toISOString() };
     localStorage.setItem('localProgress', JSON.stringify(localProgress));
 
-    // Find the lesson node and animate it
+    // find the lesson node and animate it
     const lessonNode = document.querySelector(`.path-node[data-lesson="${justCompleted}"]`);
     if (lessonNode) {
-        // Add completion animation
+        // add completion animation
         lessonNode.classList.add('just-completed');
         lessonNode.querySelector('.node-icon').textContent = '✓';
 
-        // Remove start button
+        // remove start button
         const startBtn = lessonNode.querySelector('.start-btn');
         if (startBtn) startBtn.remove();
 
-        // After animation, update to completed state and highlight chest
+        // after animation, update to completed state and highlight chest
         setTimeout(() => {
             lessonNode.classList.remove('current', 'just-completed');
             lessonNode.classList.add('completed');
 
-            // Highlight the chest
+            // highlight the chest
             const chestNode = document.querySelector('.path-node.chest');
             if (chestNode && justCompleted === '1') {
                 chestNode.classList.remove('locked');
@@ -309,7 +307,7 @@ function addPathClickHandlers() {
             } else if (node.classList.contains('claimed')) {
                 UI.showNotification('Already claimed!', 'info');
             } else {
-                // Claim the chest!
+                // claim the chest!
                 claimChest(node);
             }
         });
@@ -317,12 +315,12 @@ function addPathClickHandlers() {
 }
 
 function claimChest(chestNode) {
-    // Animate chest opening
+    // animate chest opening
     chestNode.classList.add('opening');
     chestNode.querySelector('.node-icon').textContent = '🎉';
 
     setTimeout(() => {
-        // Mark chest as claimed
+        // mark chest as claimed
         localProgress['chest1'] = { claimed: true, claimedAt: new Date().toISOString() };
         localStorage.setItem('localProgress', JSON.stringify(localProgress));
 
@@ -332,7 +330,7 @@ function claimChest(chestNode) {
 
         UI.showNotification('Chest opened! +50 XP', 'success');
 
-        // Unlock lesson 2
+        // unlock lesson 2
         setTimeout(() => {
             unlockNextLesson();
         }, 500);
@@ -346,7 +344,7 @@ function unlockNextLesson() {
         lesson2Node.classList.add('current', 'just-unlocked');
         lesson2Node.querySelector('.node-icon').textContent = '★';
 
-        // Add start button
+        // add start button
         const nodeInfo = lesson2Node.querySelector('.node-info');
         if (nodeInfo && !nodeInfo.querySelector('.start-btn')) {
             const startBtn = document.createElement('a');
@@ -358,7 +356,7 @@ function unlockNextLesson() {
 
         UI.showNotification('New lesson unlocked!', 'success');
 
-        // Re-add click handlers for the new current node
+        // re-add click handlers for the new current node
         lesson2Node.addEventListener('click', (e) => {
             if (e.target.classList.contains('start-btn')) return;
             window.location.href = 'lesson.html?id=2';

@@ -1,0 +1,60 @@
+# dependencies
+node_modules
+.pnp
+.pnp.js
+
+# build outputs
+dist
+.next
+out
+
+# testing
+coverage
+.nyc_output
+
+# misc
+.DS_Store
+*.pem
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# iDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# git
+.git
+.gitignore
+
+# docker
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# documentation
+README.md
+docs
+
+# python
+__pycache__
+*.pyc
+*.pyo
+.Python
+env
+venv
+.venv
+
+# data files (keep model.p for recognition service)
+data/
+*.csv
+*.log

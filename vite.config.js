@@ -24,7 +24,8 @@ export default defineConfig({
         lesson: resolve(__dirname, 'src/pages/lesson.html'),
         profile: resolve(__dirname, 'src/pages/profile.html'),
         progress: resolve(__dirname, 'src/pages/progress.html'),
-        settings: resolve(__dirname, 'src/pages/settings.html')
+        settings: resolve(__dirname, 'src/pages/settings.html'),
+        dictionary: resolve(__dirname, 'src/pages/dictionary.html')
       }
     }
   }

@@ -1,0 +1,27 @@
+# python
+__pycache__
+*.pyc
+*.pyo
+.Python
+env
+venv
+.venv
+*.egg-info
+
+# data collection scripts (not needed in production)
+creating_images.py
+export_lesson_images.py
+data/
+
+# iDE
+.idea
+.vscode
+*.swp
+
+# git
+.git
+.gitignore
+
+# docker
+Dockerfile
+.dockerignore
